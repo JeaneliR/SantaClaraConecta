@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.santaclara.backend.usuario.application.exception.RolNoEncontradoException;
 import com.santaclara.backend.usuario.application.exception.UsuarioDuplicadoException;
+import com.santaclara.backend.auth.application.exception.CredencialesInvalidasException;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -82,6 +83,25 @@ public class GlobalExceptionHandler {
             request.getRequestURI(),
             errores
         );
+
+        return ResponseEntity.status(status).body(response);
+    }
+
+    @ExceptionHandler(CredencialesInvalidasException.class)
+    public ResponseEntity<ApiErrorResponse> manejarCredencialesInvalidas(
+            CredencialesInvalidasException exception,
+            HttpServletRequest request
+        ) {
+            HttpStatus status = HttpStatus.UNAUTHORIZED;
+
+            ApiErrorResponse response = new ApiErrorResponse(
+                Instant.now(),
+                status.value(),
+                status.getReasonPhrase(),
+                exception.getMessage(),
+                request.getRequestURI(),
+                Map.of()
+            );
 
         return ResponseEntity.status(status).body(response);
     }
