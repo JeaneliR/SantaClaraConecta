@@ -1,0 +1,46 @@
+# Java y Maven
+**/target/
+*.class
+*.jar
+*.war
+*.log
+
+# Variables y secretos
+.env
+.env.*
+application-local.properties
+application-secret.properties
+*.pem
+*.key
+
+# Visual Studio Code e IDE
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# React y Node
+**/node_modules/
+**/dist/
+**/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# React Native y Expo
+**/.expo/
+**/.expo-shared/
+**/android/
+**/ios/
+
+# Archivos temporales
+*.tmp
+*.temp
+*.bak
